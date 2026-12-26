@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "banking": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "tsx",
+        "src/lab-04/server.ts"
+      ],
+      "env": {}
+    }
+  }
+}

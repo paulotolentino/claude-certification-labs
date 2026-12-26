@@ -5,51 +5,22 @@ import type {
   MessageContentParam,
 } from "@anthropic-ai/sdk/resources/messages/messages";
 import { z } from "zod";
+import { getBalance, listAccounts } from "../shared/banking/accounts.ts";
 
 const MAX_ITERATIONS = 10;
-
-type Account = {
-  id: string;
-  balance: number;
-  currency: string;
-};
-const accounts: Account[] = [
-  { id: "ACC-001", balance: 1500, currency: "BRL" },
-  { id: "ACC-002", balance: 3200, currency: "BRL" },
-  { id: "ACC-003", balance: 850, currency: "USD" },
-];
-
-const authenticatedUser = {
-  id: "USER-001",
-  authorizedAccounts: ["ACC-001", "ACC-002"],
-};
 
 const GetBalanceParamsSchema = z.object({
   accountId: z.string().regex(/^ACC-\d{3}$/),
 });
 
-const getBalance = ({ accountId }: { accountId: string }): Account => {
-  const selectedAccount = filterUserAccounts(accounts).find(
-    (account) => account.id === accountId,
-  );
-  if (!selectedAccount) {
-    throw new Error("Account not found or unavailable to the current user.");
-  }
-  return selectedAccount;
-};
-
-const filterUserAccounts = (accounts: Account[]) =>
-  accounts.filter((account) =>
-    authenticatedUser.authorizedAccounts.includes(account.id),
-  );
-
-const listAccounts = (): Omit<Account, "balance">[] => {
-  return filterUserAccounts(accounts).map(({ balance, ...account }) => account);
-};
-
+const loggedUser = "USER-001";
 const toolsMap = new Map<string, Function>([
-  ["get_balance", getBalance],
-  ["list_accounts", listAccounts],
+  [
+    "get_balance",
+    ({ accountId }: { accountId: string }) =>
+      getBalance({ accountId, userId: loggedUser }),
+  ],
+  ["list_accounts", () => listAccounts(loggedUser)],
 ]);
 
 const validateParams = (name: string, args: unknown) => {
@@ -58,7 +29,7 @@ const validateParams = (name: string, args: unknown) => {
       return GetBalanceParamsSchema.parse(args);
     default:
       // Validation not required
-      return true;
+      return args;
   }
 };
 

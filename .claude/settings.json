@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__banking__get_balance"
+    ]
+  }
+}
