@@ -5,6 +5,8 @@ import lab01_conversationHistory from "./lab-01/conversation-history.ts";
 import lab01_structuredOutput from "./lab-01/structured-output.ts";
 import lab01_streamingOutput from "./lab-01/streaming.ts";
 import lab02_toolUse from "./lab-02/tool-use.ts";
+import lab03_promptCaching from "./lab-03/prompt-caching.ts";
+import lab03_messageBatches from "./lab-03/message-batches.ts";
 
 type Experiment = {
   id: string;
@@ -51,6 +53,14 @@ const labs: Lab[] = [
     id: 2,
     title: "Lab 02",
     experiments: [{ id: "1", title: "Tool Use", run: lab02_toolUse }],
+  },
+  {
+    id: 3,
+    title: "Lab 03",
+    experiments: [
+      { id: "1", title: "Prompt Caching", run: lab03_promptCaching },
+      { id: "2", title: "Message Batches", run: lab03_messageBatches },
+    ],
   },
 ];
 
