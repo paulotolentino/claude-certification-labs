@@ -7,6 +7,7 @@ import lab01_streamingOutput from "./lab-01/streaming.ts";
 import lab02_toolUse from "./lab-02/tool-use.ts";
 import lab03_promptCaching from "./lab-03/prompt-caching.ts";
 import lab03_messageBatches from "./lab-03/message-batches.ts";
+import lab05_basicAgent from "./lab-05/basic-agent.ts";
 
 type Experiment = {
   id: string;
@@ -61,6 +62,11 @@ const labs: Lab[] = [
       { id: "1", title: "Prompt Caching", run: lab03_promptCaching },
       { id: "2", title: "Message Batches", run: lab03_messageBatches },
     ],
+  },
+  {
+    id: 5,
+    title: "Lab 05",
+    experiments: [{ id: "1", title: "Basic Agent", run: lab05_basicAgent }],
   },
 ];
 
